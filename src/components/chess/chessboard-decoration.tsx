@@ -117,7 +117,7 @@ export function ChessboardDecoration({ position, move, evaluation, caption, clas
     <div
       ref={scope}
       role="img"
-      aria-label={`Chess position: White plays ${move.san}${move.glyph ?? ""}, a thematic knight sacrifice in the ${caption ?? "middlegame"}. The engine evaluation rises from ${fmtEval(evaluation.before.score)} to ${fmtEval(evaluation.after.score)}.`}
+      aria-label={`Chess position: White plays ${move.san}${move.glyph ?? ""}, a thematic knight sacrifice in the ${caption ?? "middlegame"}. The evaluation bar rises from ${fmtEval(evaluation.before.score)} to ${fmtEval(evaluation.after.score)}.`}
       className={cn(
         "relative w-full rounded-2xl bg-royal-900 p-3 shadow-board sm:p-4",
         className,
@@ -269,7 +269,7 @@ export function ChessboardDecoration({ position, move, evaluation, caption, clas
 
       <div aria-hidden className="mt-3 flex items-center justify-between rounded-lg bg-white/5 px-3 py-2">
         <span className="notation text-xs text-cream-200/70">
-          Best: <span className="text-cream-50">{move.san}{move.glyph}</span>
+          Candidate: <span className="text-cream-50">{move.san}{move.glyph}</span>
         </span>
         <span data-eval-text className="notation text-sm font-semibold text-ember-400">
           {fmtEval(evaluation.before.score)}

@@ -21,7 +21,13 @@ export const heroContent = {
   proof: { rating: "4.9/5", students: "1,200+ students" },
 };
 
-/** Hero board: Najdorf middlegame before the thematic Nd5 sacrifice. */
+/**
+ * Hero board: Najdorf English Attack, move 16, before the thematic Nd5 sacrifice.
+ * FEN: 2r2rk1/1bq1bpp1/p2ppn1p/1p6/3NP1PP/2N1BP2/PPPQ4/2KR3R w - - 0 16
+ * Legality checked with chess.js: Nd5 is legal, and Bxd5, exd5 and Nxd5 are all possible replies.
+ * (An earlier version left out White's c2 pawn, so the c3 knight was pinned on the
+ * c-file by Qc7/Rc8 and Nd5 was illegal.) Re-check legality whenever this position changes.
+ */
 export const heroPosition: PlacedPiece[] = [
   { square: "c1", color: "white", role: "king" },
   { square: "d1", color: "white", role: "rook" },
@@ -33,7 +39,9 @@ export const heroPosition: PlacedPiece[] = [
   { square: "e4", color: "white", role: "pawn" },
   { square: "f3", color: "white", role: "pawn" },
   { square: "g4", color: "white", role: "pawn" },
+  { square: "c2", color: "white", role: "pawn" },
   { square: "b2", color: "white", role: "pawn" },
+  { square: "h4", color: "white", role: "pawn" },
   { square: "a2", color: "white", role: "pawn" },
   { square: "g8", color: "black", role: "king" },
   { square: "f8", color: "black", role: "rook" },
@@ -52,6 +60,7 @@ export const heroPosition: PlacedPiece[] = [
 ];
 
 export const heroMove: DemoMove = { from: "c3", to: "d5", san: "Nd5", glyph: "!" };
+/** Illustrative values for the animation. Not engine output: verify before presenting them as analysis. */
 export const heroEvaluation: { before: Evaluation; after: Evaluation } = {
   before: { score: 0.32, depth: 18 },
   after: { score: 1.34, depth: 26 },

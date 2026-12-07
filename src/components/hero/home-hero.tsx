@@ -64,7 +64,7 @@ export function HomeHero() {
             position={heroPosition}
             move={heroMove}
             evaluation={heroEvaluation}
-            caption="Sicilian Najdorf · Move 13"
+            caption="Sicilian Najdorf · Move 16"
           />
         </div>
       </div>

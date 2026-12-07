@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.1] — 2026-12-07
+
+### Fixed
+- **Homepage hero position was illegal.** White's c2 pawn was missing, which left the c3 knight pinned to the king on c1 by Qc7/Rc8, so the featured move Nd5 was impossible. White's c2 and h4 pawns are restored (Najdorf English Attack, move 16). chess.js confirms the position is legal and Nd5 is playable. The caption now reads move 16.
+- The hero label now says "Candidate" instead of "Best", and the evaluation figures are marked as illustrative, because no engine analysis has been run.
+
 ## [0.7.0] — 2026-12-07 — Launch hardening
 
 ### Added
