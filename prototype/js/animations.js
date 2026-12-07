@@ -207,7 +207,7 @@ function initGlobal() {
     gsap.set(body, { opacity: 0 });
     const masthead = document.querySelector("section:first-of-type, header:first-of-type, [class*='masthead'], [class*='hero']");
     const mastheadInner = masthead
-      ? masthead.querySelector(".max-w-*, .mx-auto, > div") || masthead
+      ? masthead.querySelector(":scope > div, .max-w-*, .mx-auto") || masthead
       : null;
 
     const tl = gsap.timeline({ defaults: { ease: TK.ease.entrance, duration: TK.dur.hero } });
@@ -542,8 +542,8 @@ function initPrograms() {
   (function tierSections() {
     const sections = document.querySelectorAll("section.bg-[#EFDDC9], section.bg-[#DCE8F4]");
     sections.forEach((section, i) => {
-      const left = section.querySelector(".lg\\:w-5\\/12, > div > div:first-child");
-      const right = section.querySelector(".lg\\:w-7\\/12, > div > div:last-child");
+      const left = section.querySelector(":scope > div > div:first-child, .lg\\:w-5\\/12");
+      const right = section.querySelector(":scope > div > div:last-child, .lg\\:w-7\\/12");
       const bullets = section.querySelectorAll("ul.space-y-4 > li");
       const fromLeft = i % 2 === 0 ? { x: -TK.dist.reveal } : { x: TK.dist.reveal };
       const fromRight = i % 2 === 0 ? { x: TK.dist.reveal } : { x: -TK.dist.reveal };

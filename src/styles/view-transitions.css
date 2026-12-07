@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Route transitions — React <ViewTransition> + browser View Transitions API.
+   Each page wraps its content in <PageTransition route="…">, which assigns
+   the enter class `nm-enter-<route>` and the shared exit class `nm-exit`
+   for navigations tagged with the `nm-nav` transition type (see
+   src/animations/route-transitions.ts). Browsers without support simply
+   swap pages instantly. Browser back/forward does not animate (by design in
+   React, to preserve scroll + form restoration).
+   ========================================================================== */
+
+@property --nm-fill {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+/* Keep the page clickable while a transition runs. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Root (header-less chrome, footer) — short, quiet crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+
+/* The header is the spatial anchor: it never moves during route changes. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* ---- Shared exit: the old page leaves quickly so it never competes. */
+::view-transition-old(.nm-exit) {
+  animation: 180ms var(--ease-out-quart) both nm-vt-fade-out;
+}
+
+/* ---- HOME · strategic chessboard reveal: alternating squares land first,
+        then the board fills in. */
+::view-transition-new(.nm-enter-home) {
+  mask-image:
+    repeating-conic-gradient(#000 0 25%, transparent 0 50%),
+    linear-gradient(rgb(0 0 0 / var(--nm-fill)) 0 0);
+  mask-size:
+    12vmax 12vmax,
+    100% 100%;
+  animation: 720ms var(--ease-out-expo) 80ms both nm-vt-board;
+}
+
+/* ---- PROGRAMS · horizontal progressive reveal (left → right). */
+::view-transition-new(.nm-enter-programs) {
+  animation: 760ms var(--ease-out-expo) 60ms both nm-vt-wipe-x;
+}
+
+/* ---- ABOUT · vertical editorial reveal (top → bottom, settling up). */
+::view-transition-new(.nm-enter-about) {
+  animation: 760ms var(--ease-out-expo) 60ms both nm-vt-wipe-y;
+}
+
+/* ---- PRICING · soft crossfade (cream page dissolving into the blue hero). */
+::view-transition-new(.nm-enter-pricing) {
+  animation: 520ms var(--ease-out-quart) 80ms both nm-vt-crossfade;
+}
+
+/* ---- RESOURCES · expanding card: content grows out of a rounded panel. */
+::view-transition-new(.nm-enter-resources) {
+  animation: 720ms var(--ease-out-expo) 60ms both nm-vt-expand;
+}
+
+/* ---- CONTACT · split-screen: the page opens from the centre seam. */
+::view-transition-new(.nm-enter-contact) {
+  animation: 720ms var(--ease-in-out-quart) 40ms both nm-vt-split;
+}
+
+@keyframes nm-vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes nm-vt-board {
+  0% {
+    opacity: 0;
+    --nm-fill: 0;
+    transform: scale(0.99);
+  }
+  35% {
+    opacity: 1;
+    --nm-fill: 0;
+  }
+  100% {
+    opacity: 1;
+    --nm-fill: 1;
+    transform: none;
+  }
+}
+
+@keyframes nm-vt-wipe-x {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-24px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+@keyframes nm-vt-wipe-y {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(20px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+@keyframes nm-vt-crossfade {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes nm-vt-expand {
+  from {
+    clip-path: inset(12% 10% round 28px);
+    transform: scale(0.97);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 round 0);
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes nm-vt-split {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Reduced motion: no movement, no wipes — instant swap. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

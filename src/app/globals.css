@@ -1,0 +1,277 @@
+@import "tailwindcss";
+@import "../styles/view-transitions.css";
+
+/* ==========================================================================
+   NEXT MOVE — Design tokens
+   Source of truth for colour, type, radius, shadow, easing and layout.
+   Brand palette (from the mood board): royal #014C8F · ember #E97619 ·
+   cream #EFDDC9 · graphite #3A4859. See docs/DESIGN.md.
+   ========================================================================== */
+
+@theme {
+  /* ---- Brand palette (raw values; prefer semantic tokens in components) */
+  --color-royal-50: #eef4fa;
+  --color-royal-100: #dce8f4; /* pale blue surface */
+  --color-royal-200: #b9d0e6;
+  --color-royal-400: #3d6e9c;
+  --color-royal-500: #014c8f; /* primary royal blue */
+  --color-royal-600: #013f77;
+  --color-royal-700: #01325f;
+  --color-royal-900: #0a2540; /* ink */
+
+  --color-ember-100: #fbe3ce;
+  --color-ember-400: #f08a35;
+  --color-ember-500: #e97619; /* orange accent */
+  --color-ember-600: #cf650f;
+
+  --color-cream-50: #fbf7f1; /* warm off-white */
+  --color-cream-100: #f6ecdf;
+  --color-cream-200: #efddc9; /* brand cream */
+  --color-cream-300: #e4cdb3;
+
+  --color-graphite-500: #3a4859; /* slate grey */
+  --color-graphite-700: #2e3a49;
+  --color-graphite-900: #1e2733;
+
+  /* ---- Semantic tokens (light surfaces). Dark surfaces override these
+          via .surface-dark / .surface-royal below. */
+  --color-background: var(--color-cream-200);
+  --color-foreground: #1b2633;
+  --color-heading: var(--color-royal-500);
+  --color-muted-foreground: #4f5b69;
+  --color-card: #fffcf8;
+  --color-card-foreground: var(--color-foreground);
+  --color-accent-surface: var(--color-royal-100);
+  --color-border: rgb(1 76 143 / 0.12);
+  --color-border-strong: rgb(1 76 143 / 0.24);
+  --color-primary: var(--color-ember-500);
+  --color-primary-hover: var(--color-ember-400);
+  --color-primary-foreground: var(--color-royal-900);
+  --color-secondary: var(--color-royal-500);
+  --color-secondary-hover: var(--color-royal-600);
+  --color-secondary-foreground: var(--color-cream-50);
+  --color-ring: var(--color-royal-500);
+  /* Validation errors (AA on cream and card surfaces). */
+  --color-danger: #a83a0c;
+
+  /* ---- Typography roles (variables injected by next/font in layout.tsx) */
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* ---- Responsive type scale (fluid between ~375px and ~1440px) */
+  --text-display: clamp(2.75rem, 1.6rem + 4.9vw, 5.75rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.025em;
+  --text-headline-lg: clamp(2.25rem, 1.65rem + 2.6vw, 3.75rem);
+  --text-headline-lg--line-height: 1.04;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
+  --text-headline--line-height: 1.12;
+  --text-headline--letter-spacing: -0.015em;
+  --text-title: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-title--line-height: 1.25;
+  --text-quote: clamp(1.5rem, 1.15rem + 1.5vw, 2.375rem);
+  --text-quote--line-height: 1.25;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.7;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.14em;
+
+  /* ---- Radius: soft, never pill-shaped except badges */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  /* ---- Elevation: low, warm-tinted, never harsh */
+  --shadow-soft: 0 1px 2px rgb(10 37 64 / 0.04), 0 10px 30px -14px rgb(10 37 64 / 0.16);
+  --shadow-lift: 0 2px 6px rgb(10 37 64 / 0.06), 0 28px 56px -24px rgb(10 37 64 / 0.3);
+  --shadow-ember: 0 12px 32px -12px rgb(233 118 25 / 0.6);
+  --shadow-board: 0 40px 80px -32px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(239 221 201 / 0.12);
+
+  /* ---- Motion curves shared with CSS (JS equivalents in src/animations) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* ---- Layout */
+  --container-site: 80rem;
+  --container-prose: 42rem;
+
+  --animate-ticker: nm-ticker var(--ticker-duration, 60s) linear infinite;
+  @keyframes nm-ticker {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Surface scopes: semantic tokens re-mapped for dark bands. Components use
+   semantic utilities (text-heading, border-border…) and adapt automatically.
+   -------------------------------------------------------------------------- */
+@utility surface-royal {
+  background-color: var(--color-royal-500);
+  color: var(--color-foreground);
+  --color-foreground: var(--color-cream-100);
+  --color-heading: var(--color-cream-200);
+  --color-muted-foreground: rgb(239 221 201 / 0.8);
+  --color-card: rgb(255 255 255 / 0.06);
+  --color-card-foreground: var(--color-cream-100);
+  --color-border: rgb(239 221 201 / 0.16);
+  --color-border-strong: rgb(239 221 201 / 0.32);
+  --color-secondary: var(--color-cream-200);
+  --color-secondary-hover: var(--color-cream-50);
+  --color-secondary-foreground: var(--color-royal-900);
+  --color-ring: var(--color-cream-50);
+  --color-danger: #ffc9bf;
+}
+
+@utility surface-dark {
+  background-color: var(--color-graphite-500);
+  color: var(--color-foreground);
+  --color-foreground: var(--color-cream-100);
+  --color-heading: var(--color-cream-50);
+  --color-muted-foreground: rgb(239 221 201 / 0.72);
+  --color-card: rgb(255 255 255 / 0.05);
+  --color-card-foreground: var(--color-cream-100);
+  --color-border: rgb(239 221 201 / 0.14);
+  --color-border-strong: rgb(239 221 201 / 0.28);
+  --color-secondary: var(--color-cream-200);
+  --color-secondary-hover: var(--color-cream-50);
+  --color-secondary-foreground: var(--color-graphite-900);
+  --color-ring: var(--color-cream-50);
+  --color-danger: #ffb4a8;
+}
+
+@utility surface-pale {
+  background-color: var(--color-royal-100);
+}
+
+@utility surface-offwhite {
+  background-color: var(--color-cream-50);
+}
+
+/* ---- Layout rhythm */
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 0.6rem + 2.8vw, 2.5rem);
+}
+
+@utility section-y {
+  padding-block: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+}
+
+@utility section-y-sm {
+  padding-block: clamp(3rem, 2.25rem + 3vw, 5rem);
+}
+
+/* ---- Typographic helpers */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@utility notation {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" 1, "zero" 1;
+  letter-spacing: 0.02em;
+}
+
+/* ---- Decorative patterns */
+@utility bg-dots {
+  background-image: radial-gradient(currentColor 1px, transparent 1.2px);
+  background-size: 28px 28px;
+}
+
+@utility bg-board {
+  background-image: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%);
+  background-size: 120px 120px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    color: var(--color-heading);
+    font-weight: 600;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-ember-500);
+    color: var(--color-royal-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Accordion height keyframes (Radix measures the content height). */
+@keyframes nm-accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+@keyframes nm-accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
