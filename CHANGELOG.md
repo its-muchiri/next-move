@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.8.0] — 2026-12-07 — Real games on the homepage
+
+### Changed
+- The homepage hero board now **replays the finishes of five real games**: the Immortal Game (1851), the Evergreen Game (1852), the Opera Game (1858), Réti–Tartakower (1910) and Lasker–Thomas (1912).
+  - It auto-advances, holds on the mate, then moves to the next game.
+  - Previous, next and pause controls are provided. It pauses when off-screen or when the tab is hidden.
+  - Reduced motion shows the final position with no autoplay.
+- Pieces now use react-chessboard's classic set (MIT), matching the Resources puzzle. Chess.com's piece sets are proprietary and were not used.
+- The evaluation bar is replaced by a **material balance** bar computed from each position. No engine figures are shown.
+
+### Added
+- `npm run verify:chess` (`scripts/verify-chess-data.mjs`): replays every game and the weekly puzzle with chess.js. It fails on any illegal move, or if a game or puzzle doesn't end in checkmate.
+- `usePrefersReducedMotion`: a hydration-safe reduced-motion hook. It fixes a React #418 hydration mismatch when reduced motion is on.
+
+### Removed
+- `ChessboardDecoration`, the fixed Najdorf position and the illustrative evaluation figures.
+
 ## [0.7.1] — 2026-12-07
 
 ### Fixed

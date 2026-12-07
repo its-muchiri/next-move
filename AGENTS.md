@@ -29,6 +29,7 @@ npm run dev      # http://localhost:3000
 npm run lint     # ESLint (prototype/ is ignored)
 npx tsc --noEmit # type check
 npm run build    # production build — must pass before you finish
+npm run verify:chess # replays every game/puzzle in src/data with chess.js: run after changing chess content
 ```
 
 ## Rules

@@ -15,7 +15,7 @@
 
 - `app/layout.tsx` (server) holds the fonts, metadata, skip link, `<MotionProvider>`, `<SiteHeader>`, `<main>` and `<SiteFooter>`.
 - Pages are **server components**. Interactivity is pushed down into small client leaves: animation wrappers, the header (scroll state), navigation, the board, the method section and forms.
-- `"use client"` modules: everything in `components/animation/*` except `page-transition`; the header, navigation, Card, Magnetic, Accordion and Tabs; ChessboardDecoration; HeroBackdrop; MethodSection; NewsletterForm.
+- `"use client"` modules: everything in `components/animation/*` except `page-transition`; the header, navigation, Card, Magnetic, Accordion and Tabs; GameReplay, PuzzleBoard; HeroBackdrop; MethodSection; NewsletterForm.
 - Dates ("today", time zone) are read only on the client (`useClientToday`), so prerendered HTML never bakes in a stale date.
 - Animated content is server-rendered in its start state (Motion). A `<noscript>` style reveals `.nm-reveal` elements so content stays readable without JavaScript.
 
@@ -40,7 +40,7 @@ src/animations/          transitions.ts (tokens) · variants.ts · presets.ts ·
 src/components/layout/   SiteHeader, SiteFooter, MainContainer/SectionContainer, PageWrapper
 src/components/navigation/ NavigationLink, DesktopNavigation, MobileNavigation, ActiveNavigationIndicator
 src/components/hero/     HomeHero, PageHero, HeroBackdrop, ChessNotationTicker
-src/components/chess/    ChessboardDecoration, ChessPiece
+src/components/chess/    GameReplay (hero), PuzzleBoard, ChessPiece
 src/components/sections/ CTASection, ComingSoonSection, home/*, programs/*, about/*, pricing/*
 src/components/animation/ Reveal, StaggerContainer/Item, TextReveal, ImageReveal,
                          AnimatedCounter, PageTransition, MotionProvider

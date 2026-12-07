@@ -13,6 +13,18 @@ export const duration = {
   hero: 1.1,
 } as const;
 
+/** Homepage game replay pacing (seconds). */
+export const replay = {
+  /** Before the first move, once the board is in view. */
+  firstDelay: 1.4,
+  /** Between moves. */
+  step: 1.25,
+  /** Holding the final (mating) position before the next game. */
+  hold: 3.8,
+  /** Piece slide on the board. */
+  pieceMove: 0.38,
+} as const;
+
 /** Cubic-bezier tuples for Motion. */
 export const ease = {
   /** Default entrance: confident, decelerating. */

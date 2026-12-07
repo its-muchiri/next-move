@@ -57,19 +57,17 @@ All pages exit through `nm-exit` (a 180ms fade). The header is anchored. The ove
 3. Add keyframes in `styles/view-transitions.css`.
 4. Wrap the page in `<PageWrapper route>`.
 
-## Chess choreography (hero board)
+## Hero game replay
 
-The GSAP timeline in `ChessboardDecoration` runs in this order:
-1. Squares grid-stagger out from the centre.
-2. Coordinates appear.
-3. Pieces settle.
-4. The eval bar rises.
-5. The target ring appears.
-6. The dashed candidate arrow draws (a solid mask over a dashed path).
-7. The knight travels an **L-path**: long leg, then short leg.
-8. The last-move highlights show.
-9. The `Nd5!` glyph appears.
-10. The eval counter rises from +0.32 to +1.34 while depth goes from 18 to 26.
+`GameReplay` (`src/components/chess/game-replay.tsx`) replays the finishes of real games from `src/data/famous-games.ts`:
+1. After `replay.firstDelay`, it plays one move every `replay.step` from each game's `startPly`. Pieces slide over `replay.pieceMove`, using react-chessboard's own animation.
+2. It holds the mating position for `replay.hold`, then cross-fades to the next game.
+3. The material bar (left) is computed from the position: it is material balance, not an engine evaluation.
+4. Autoplay runs only while the board is at least 40% in view, the tab is visible and the visitor hasn't paused.
+5. A pause/play control satisfies WCAG 2.2.2.
+6. Reduced motion shows each game's final position with no autoplay. The previous/next controls still work.
+
+Timings live in `replay` in `src/animations/transitions.ts`.
 
 ## Rules
 

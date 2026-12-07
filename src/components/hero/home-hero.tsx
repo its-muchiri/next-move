@@ -3,10 +3,10 @@ import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { TextReveal } from "@/components/animation/text-reveal";
 import { Reveal } from "@/components/animation/reveal";
-import { ChessboardDecoration } from "@/components/chess/chessboard-decoration";
+import { GameReplay } from "@/components/chess/game-replay";
 import { siteConfig } from "@/config/site";
 import { routes } from "@/config/routes";
-import { heroContent, heroEvaluation, heroMove, heroPosition } from "@/data/home";
+import { heroContent } from "@/data/home";
 import { najdorfLine } from "@/data/notation";
 import { ChessNotationTicker } from "./chess-notation-ticker";
 import { HeroBackdrop } from "./hero-backdrop";
@@ -60,12 +60,9 @@ export function HomeHero() {
         </div>
 
         <div className="mx-auto w-full max-w-[26rem] sm:max-w-[28rem] lg:col-span-5 lg:mr-0">
-          <ChessboardDecoration
-            position={heroPosition}
-            move={heroMove}
-            evaluation={heroEvaluation}
-            caption="Sicilian Najdorf · Move 16"
-          />
+          <Reveal onMount variant="scaleIn" delay={0.2}>
+            <GameReplay />
+          </Reveal>
         </div>
       </div>
       <ChessNotationTicker label={najdorfLine.label} moves={najdorfLine.moves} />

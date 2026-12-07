@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { Chessboard } from "react-chessboard";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { CheckCircle2, Eye, Lightbulb, RotateCcw, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePuzzle } from "@/hooks/use-puzzle";
@@ -31,7 +32,7 @@ const statusCopy = {
  */
 export function PuzzleBoard({ puzzle }: { puzzle: Puzzle }) {
   const p = usePuzzle(puzzle);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [selected, setSelected] = useState<string | null>(null);
   const [typed, setTyped] = useState("");
   const done = p.status === "solved" || p.status === "revealed";

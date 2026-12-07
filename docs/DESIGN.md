@@ -85,5 +85,5 @@ Other components:
 ## Chess visual language
 
 - **Notation ticker:** mono text, move numbers in ember, black's moves at 60% opacity.
-- **Board:** cream and `royal-400` squares, Lucide chess pieces (white pieces filled cream-50, black filled ink), an ember dashed knight-path arrow, ember last-move highlights, and an evaluation bar with an ember midline.
+- **Board:** cream and `royal-400` squares, the classic Staunton-style set from react-chessboard (MIT), ember last-move highlights, and a material bar with an ember midline. Do not copy proprietary piece sets (such as Chess.com's) unless they are licensed.
 - **Texture:** dot grid plus a faint board pattern on blue bands.
