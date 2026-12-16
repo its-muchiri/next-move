@@ -1,6 +1,6 @@
 import { TextReveal } from "@/components/animation/text-reveal";
 import { Reveal } from "@/components/animation/reveal";
-import { aboutPage, coach } from "@/data/about";
+import { aboutPage } from "@/data/about";
 
 export function PullQuote() {
   return (
@@ -13,7 +13,7 @@ export function PullQuote() {
         <Reveal variant="fadeIn" delay={0.3}>
           <figcaption className="eyebrow mt-10 flex items-center gap-3 text-royal-500">
             <span aria-hidden className="h-px w-8 bg-ember-500" />
-            {coach.shortTitle} {coach.name}, founder of Next Move
+            The Next Move philosophy
           </figcaption>
         </Reveal>
       </figure>

@@ -68,7 +68,7 @@ export const resourcesPage = {
   },
   digest: {
     eyebrow: "Weekly pedagogy",
-    title: "The Grandmaster Digest",
+    title: "The Next Move Digest",
     description: "Every Thursday: one annotated classical game, one plateau tip and one tactical exercise.",
     points: ["Zero spam", "Weekly on Thursdays", "One-click unsubscribe"],
   },

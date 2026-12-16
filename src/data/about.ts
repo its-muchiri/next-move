@@ -1,27 +1,28 @@
 /**
  * About page content.
  *
- * ⚠ SAMPLE PROFILE: the coach's name, title, rating, biography, statistics and
- * portrait come from the design mockups. The portrait is AI-generated and the
- * person is fictional. While `coach.verified` is false, the page shows a visible
- * "Sample profile" marker. Replace everything below with the real coach's
- * details and photo, then set `verified: true`.
+ * Coach facts come from George Kirimi's Chess Kenya Federation trainer licence
+ * (Accredited Trainer, Level 2, valid 2026–2027; FIDE ID 10891820) and details
+ * supplied by the site owner. Only verifiable facts appear here: no rating,
+ * biography, statistics or quotes until George provides and approves them.
+ * TODO(owner): add George's own story, coaching experience and a quote.
  */
 import { BrainCircuit, Eye, Microscope } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
+export const fideProfileUrl = "https://ratings.fide.com/profile/10891820";
+
 export const coach = {
-  verified: false,
-  name: "Julian Sterling",
-  title: "Grandmaster",
-  shortTitle: "GM",
-  role: "Founder & head coach",
-  peak: "Peak FIDE 2584",
+  verified: true,
+  name: "George Kirimi",
+  fullName: "Karithi George Kirimi",
+  role: "Head coach",
+  credential: "Chess Kenya accredited trainer · Level 2",
   portrait: {
-    src: "/portraits/coach-sample.png",
-    alt: "Sample portrait: a coach in a navy blazer seated at a wooden chessboard in a library.",
-    width: 896,
-    height: 1200,
+    src: "/portraits/george-kirimi.jpg",
+    alt: "George Kirimi in a white shirt, navy waistcoat and patterned tie, photographed outdoors in front of greenery.",
+    width: 1569,
+    height: 1600,
   },
 };
 
@@ -33,28 +34,30 @@ export type Credential = {
   grouping?: boolean;
   label: string;
   detail: string;
+  /** Optional source link for the detail line. */
+  href?: string;
 };
 
 const credentials: Credential[] = [
-      { value: 2584, grouping: false, label: "FIDE peak", detail: "Grandmaster" },
-      { value: 12, suffix: "+", label: "Years coaching", detail: "Full-time" },
-      { value: 450, suffix: "+", label: "Students", detail: "1200 to FM norms" },
-      { value: "3×", label: "Champion", detail: "Olympiad team member" },
-    ];
+  { value: "Level 2", label: "Accredited trainer", detail: "Chess Kenya Federation" },
+  { value: "2026–27", label: "Licence valid", detail: "Trainer licence" },
+  { value: "FIDE", label: "Registered", detail: "ID 10891820", href: fideProfileUrl },
+  { value: "Kenya", label: "Based in", detail: "Coaching online" },
+];
 
 export const aboutPage = {
   hero: {
     eyebrow: "Chess pedagogy & philosophy",
     title: "Meet your coach",
     description:
-      "Methodical calculation, psychological clarity and title-level mentorship, built to break rating plateaus for good.",
+      "Methodical calculation, psychological clarity and personal mentorship, built to break rating plateaus for good.",
   },
   story: {
-    eyebrow: "Founder & head coach",
+    eyebrow: "Head coach",
     headline: "Chess isn't about memorising moves. It's about how you reason under pressure.",
     paragraphs: [
-      "Like many dedicated players, I spent my formative competitive years memorising opening books and chasing computer novelties. Yet the painful losses kept coming, not from gaps in theory but from mental fatigue, calculation shortcuts and panicked time scrambles.",
-      "The turning point came when I set dogma aside and immersed myself in classical calculation discipline and Kotov's candidate-move method. Turning intuition into a structured thinking process changed my results and, later, the results of the players I coach.",
+      "George Kirimi is a Kenyan chess trainer, licensed by the Chess Kenya Federation as an Accredited Trainer (Level 2) and registered with FIDE.",
+      "He leads coaching at Next Move, where students learn to replace memorised lines with a structured thinking process: candidate moves, disciplined calculation and honest review of their own games.",
       "Club players rarely lose because they lack engine lines. They lose because of disordered calculation and unchecked emotional habits. Next Move exists to replace superficial study with clear, rigorous reasoning.",
     ],
     credentials,

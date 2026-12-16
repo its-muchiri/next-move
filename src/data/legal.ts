@@ -11,7 +11,7 @@
  */
 export const legalReviewed = false;
 /** Shown as "Last updated". Change on every revision. */
-export const legalUpdated = "2026-12-07";
+export const legalUpdated = "2026-12-15";
 
 export type LegalSection = { id: string; title: string; body: string[] };
 export type LegalDoc = { title: string; intro: string; sections: LegalSection[] };

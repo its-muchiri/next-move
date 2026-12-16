@@ -65,8 +65,9 @@ npm run verify:chess # replays every game/puzzle in src/data with chess.js: run 
    fake form success. Unintegrated features return an explicit "unavailable"
    state (see `src/lib/actions/newsletter.ts`). Testimonials, statistics and
    credentials in `src/data/home.ts` are **placeholders** and are labelled as such.
-    The coach in `src/data/about.ts` is a **sample profile** (fictional, AI-generated
-    portrait). Keep the visible "Sample profile" marker until `coach.verified` is true.
+    The coach in `src/data/about.ts` is George Kirimi (`coach.verified = true`): state
+    only facts from his licence/FIDE profile, and never invent ratings, titles or quotes.
+    Never publish his licence card image.
 10. **Secrets**: server-only env vars (no `NEXT_PUBLIC_` prefix) read in server
     code only. Document new vars in `.env.example`.
 11. **Accessibility**: semantic landmarks, visible focus (`:focus-visible` ring

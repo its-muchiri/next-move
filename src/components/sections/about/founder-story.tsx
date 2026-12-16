@@ -46,7 +46,16 @@ export function FounderStory() {
                       c.value
                     )}
                   </dd>
-                  <dd className="notation mt-1 text-xs text-ember-600">{c.detail}</dd>
+                  <dd className="notation mt-1 text-xs text-ember-600">
+                    {c.href ? (
+                      <a href={c.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-royal-600">
+                        {c.detail}
+                        <span className="sr-only"> (FIDE profile, opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      c.detail
+                    )}
+                  </dd>
                 </dl>
               </StaggerItem>
             ))}

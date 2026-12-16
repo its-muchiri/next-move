@@ -12,10 +12,10 @@ import { routes } from "@/config/routes";
 import { programTiers } from "./programs";
 
 export const heroContent = {
-  eyebrow: "FIDE & Grandmaster mentorship",
+  eyebrow: "Chess Kenya accredited coaching",
   titleLines: ["Stop guessing.", "Start calculating."],
   description:
-    "Master deep positional understanding and razor-sharp calculation through structured 1-on-1 mentorship with titled coaches.",
+    "Master deep positional understanding and razor-sharp calculation through structured 1-on-1 mentorship with an accredited chess trainer.",
   /** placeholder */
   proof: { rating: "4.9/5", students: "1,200+ students" },
 };
@@ -57,7 +57,7 @@ export const tiersSection = {
   eyebrow: "Targeted milestones",
   title: "Find your level",
   description: "Programs designed around your rating bracket and competitive ambitions.",
-  note: "Tailored 1-on-1 pacing · FIDE syllabus mapped",
+  note: "Tailored 1-on-1 pacing · Personal training plan",
   tiers: programTiers.map((t) => ({
     id: t.id,
     tier: t.tier,
@@ -117,7 +117,7 @@ export const proofStats: Stat[] = [
 ];
 
 /** placeholder */
-export const trustMarks = ["International Master & GM coaches", "FIDE trainers", "Former national champions", "FIDE syllabus mapped"];
+export const trustMarks = ["Chess Kenya accredited trainer", "FIDE-registered coach", "1-on-1 & group coaching", "Online, worldwide"];
 
 export const homeCta = {
   title: "Ready to make your next move count?",

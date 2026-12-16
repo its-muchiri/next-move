@@ -74,6 +74,9 @@ export function TierDetail({ tier, tone }: { tier: ProgramTierDetail; tone: "cre
             <Reveal delay={0.15} className="mt-8 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center">
               <ButtonLink href={tier.cta.href} variant={tier.featured ? "primary" : "secondary"} withArrow>
                 {tier.cta.label}
+                {tier.cta.href.startsWith("https://wa.me/") ? (
+                  <span className="sr-only"> (opens WhatsApp in a new tab)</span>
+                ) : null}
               </ButtonLink>
               <p className="notation flex items-center gap-2 text-xs text-muted-foreground">
                 <ArrowRight aria-hidden className="size-3 text-ember-500" />

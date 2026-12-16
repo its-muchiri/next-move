@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.9.0] — 2026-12-16 — Coach George Kirimi
+
+### Changed
+- The About page now profiles **George Kirimi**, Chess Kenya accredited trainer (Level 2), using his real portrait. The "Sample profile" marker is gone (`coach.verified = true`).
+  - The credentials strip shows his Level 2 accreditation, a licence valid for 2026–27, and FIDE registration (ID 10891820) linked to his public FIDE profile.
+  - The biography states only facts from his licence. The pull quote is credited to "The Next Move philosophy", not to George.
+- Unverifiable claims are removed site-wide: "Grandmaster mentorship", "titled coaches", "IM & GM coaches", "Former national champions" and "FIDE syllabus mapped".
+- "The Grandmaster Digest" is renamed **"The Next Move Digest"**.
+- The Programs tier buttons open a WhatsApp chat with George (`siteConfig.whatsappNumber`) with a message prefilled for each tier. Screen readers announce "opens WhatsApp in a new tab".
+
+### Added
+- The Contact page shows George's email and phone number (`siteConfig.contactEmail`, `contactPhone`).
+
+### Removed
+- `public/portraits/coach-sample.png` (the AI-generated sample portrait).
+
 ## [0.8.0] — 2026-12-07 — Real games on the homepage
 
 ### Changed

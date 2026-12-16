@@ -10,6 +10,7 @@
 import { MessagesSquare, UserRound, Video } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { routes } from "@/config/routes";
+import { siteConfig } from "@/config/site";
 
 export type CurriculumItem = { title: string; detail: string };
 
@@ -35,7 +36,11 @@ export type ProgramTierDetail = {
   featured?: boolean;
 };
 
-const booking = `${routes.pricing.href}#booking`;
+/** Build a WhatsApp chat link to the coach with a prefilled, URL-encoded message. */
+function whatsappHref(message: string) {
+  const encoded = encodeURIComponent(message);
+  return `https://wa.me/${siteConfig.whatsappNumber}?text=${encoded}`;
+}
 
 export const programTiers: ProgramTierDetail[] = [
   {
@@ -57,7 +62,7 @@ export const programTiers: ProgramTierDetail[] = [
       { title: "Opening principles", detail: "Rapid development, a stake in the centre and king safety before move ten." },
       { title: "Blunder-prevention filter", detail: "A three-step checklist that stops pieces being left en prise." },
     ],
-    cta: { label: "Enrol in Starter", href: booking },
+    cta: { label: "Enrol in Starter", href: whatsappHref("Hi George, I'd like to enrol in the Starter Program.") },
     note: "Includes video modules and live tactical drills",
   },
   {
@@ -79,7 +84,7 @@ export const programTiers: ProgramTierDetail[] = [
       { title: "Structured candidate moves", detail: "Kotov's calculation tree, scaled to fast and reliable two-to-three-move checks." },
       { title: "Pacing & clock control", detail: "Replacing impulsive blitz habits with a healthy classical tempo." },
     ],
-    cta: { label: "Enrol in Foundation", href: booking },
+    cta: { label: "Enrol in Foundation", href: whatsappHref("Hi George, I'd like to enrol in the Foundation Tier.") },
     note: "Includes weekly diagnostic puzzle sheets and model games",
   },
   {
@@ -101,7 +106,7 @@ export const programTiers: ProgramTierDetail[] = [
       { title: "Deep candidate trees", detail: "Calculating five or more moves ahead in sharp middlegames, with disciplined blunder checks." },
       { title: "Repertoire engineering", detail: "Coherent White and Black opening files built around your style." },
     ],
-    cta: { label: "Apply for Improver", href: booking },
+    cta: { label: "Apply for Improver", href: whatsappHref("Hi George, I'd like to apply for the Improver Program.") },
     note: "Includes a monthly 1-on-1 sparring session",
     featured: true,
   },
@@ -124,7 +129,7 @@ export const programTiers: ProgramTierDetail[] = [
       { title: "Time & stress management", detail: "Precision in sudden-death finishes and late-round time trouble." },
       { title: "Post-mortem diagnostics", detail: "Engine evaluation combined with human, master-level judgement." },
     ],
-    cta: { label: "Apply for Competitive", href: booking },
+    cta: { label: "Apply for Competitive", href: whatsappHref("Hi George, I'd like to apply for the Competitive Tier.") },
     note: "Admission requires a verified FIDE or national rating",
   },
 ];
@@ -146,7 +151,7 @@ export const coachingFormats: CoachingFormat[] = [
     name: "1-on-1 private coaching",
     icon: UserRound,
     description: "High-intensity instruction built entirely around your games, tendencies and goals.",
-    includes: ["A dedicated titled coach", "Personal training syllabus and PGN files", "Live board analysis and sparring"],
+    includes: ["A dedicated accredited coach", "Personal training syllabus and PGN files", "Live board analysis and sparring"],
     bestFor: "Players who want the fastest rating progress and fully individual feedback.",
     cta: { label: "See private coaching packages", href: routes.pricing.href },
   },

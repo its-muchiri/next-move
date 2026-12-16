@@ -7,8 +7,8 @@ Nothing below is faked in the meantime. Placeholders are labelled on the page or
 
 | Asset | Spec | Where it goes | Then |
 |---|---|---|---|
-| Coach portrait | 4:5 portrait, ≥1600px tall, JPG/WebP | `public/portraits/` | Update `coach.portrait` in `src/data/about.ts`, delete `coach-sample.png` |
-| Coach bio, title, rating, credentials | Text, verifiable facts | `src/data/about.ts` | Set `coach.verified = true` (removes the "Sample profile" marker) |
+| Coach portrait | ✅ Done: `george-kirimi.jpg` | `public/portraits/` | — |
+| Coach bio, rating, quote | George's own story, experience, rating and a quote (credentials are done) | `src/data/about.ts` | Replace the factual placeholder paragraphs; re-attribute the pull quote if he gives one |
 | Logo | SVG (mark + wordmark) | `src/components/ui/logo.tsx`, `src/app/icon.svg` | Also update the mark in `src/app/opengraph-image.tsx` |
 | Testimonials, statistics, rating | Real quotes with consent, provable numbers | `src/data/home.ts` | Remove each `placeholder` flag |
 | Blunder-check PDF | PDF | `public/` or a file host | `resourcesPage.guide.status = "published"` in `src/data/resources.ts` |

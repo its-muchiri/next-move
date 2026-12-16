@@ -44,7 +44,7 @@ export function CoachPortrait() {
             alt={coach.portrait.alt}
             fill
             sizes="(min-width: 1024px) 40vw, 100vw"
-            className="object-cover object-[50%_30%]"
+            className="object-cover object-[50%_20%]"
             priority={false}
           />
         </div>
@@ -57,11 +57,9 @@ export function CoachPortrait() {
       ) : null}
 
       <figcaption className="relative z-10 mx-6 -mt-10 rounded-xl border border-border bg-card p-5 text-center shadow-soft">
-        <p className="font-serif text-title font-semibold text-heading">
-          {coach.title} {coach.name}
-        </p>
+        <p className="font-serif text-title font-semibold text-heading">{coach.name}</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          {coach.role} · <span className="notation">{coach.peak}</span>
+          {coach.role} · {coach.credential}
         </p>
       </figcaption>
     </figure>

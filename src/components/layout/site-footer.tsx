@@ -71,7 +71,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <FooterHeading>The Grandmaster Digest</FooterHeading>
+          <FooterHeading>The Next Move Digest</FooterHeading>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
             One annotated game, one calculation drill and one endgame lesson, every week.
           </p>

@@ -1,4 +1,4 @@
-import { Clock, ExternalLink, Mail, MessageCircle } from "lucide-react";
+import { Clock, ExternalLink, Mail, MessageCircle, Phone } from "lucide-react";
 import { SectionContainer } from "@/components/layout/containers";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/animation/reveal";
@@ -42,6 +42,19 @@ export function MessageSection() {
                   </dd>
                 </div>
               </div>
+              {siteConfig.contactPhone ? (
+                <div className="flex gap-4">
+                  <Phone aria-hidden className="mt-0.5 size-5 shrink-0 text-ember-400" />
+                  <div>
+                    <dt className="eyebrow text-[0.625rem] text-cream-200/70">Phone</dt>
+                    <dd className="notation mt-1 text-cream-50">
+                      <a href={siteConfig.contactPhone.href} className="underline-offset-4 hover:underline">
+                        {siteConfig.contactPhone.display}
+                      </a>
+                    </dd>
+                  </div>
+                </div>
+              ) : null}
               <div className="flex gap-4">
                 <Clock aria-hidden className="mt-0.5 size-5 shrink-0 text-ember-400" />
                 <div>
